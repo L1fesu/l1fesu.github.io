@@ -107,14 +107,14 @@ deck.addEventListener('click', event => {
 deck.addEventListener('pointerdown', event => {
   if (event.button !== 0 || !event.isPrimary) return;
   blockClick = false;
-  drag = { id: event.pointerId, x: event.clientX, width: cards[0].offsetWidth };
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY, width: cards[0].offsetWidth };
 });
 
 deck.addEventListener('pointermove', event => {
   if (event.pointerId !== drag?.id) return;
   const dx = event.clientX - drag.x;
   if (!blockClick) {
-    if (Math.abs(dx) < 7) return;
+    if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(event.clientY - drag.y)) return;
     blockClick = true;
     drag.start = position;
     cancelAnimationFrame(frame);
@@ -123,6 +123,11 @@ deck.addEventListener('pointermove', event => {
   }
   paint(drag.start - Math.max(-1, Math.min(1, dx / drag.width)));
 });
+
+// A native fling can consume the first tap after a horizontal swipe.
+deck.addEventListener('touchmove', event => {
+  if (drag && blockClick && event.touches.length === 1 && event.cancelable) event.preventDefault();
+}, { passive: false });
 
 function finishDrag(event) {
   if (event.pointerId !== drag?.id) return;
