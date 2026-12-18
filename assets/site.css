@@ -132,7 +132,7 @@ button, .launch { display: grid; place-items: center; }
 
 .projects {
   display: grid;
-  grid-template-columns: 1.08fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap);
   margin-block: auto;
 }
@@ -147,8 +147,7 @@ button, .launch { display: grid; place-items: center; }
   box-shadow: 0 6px 18px -5px rgb(var(--shadow) / 10%), 0 1px 3px rgb(var(--shadow) / 6%);
   transition: box-shadow .25s, transform .25s;
 }
-.antarctic-walker { grid-row: span 2; }
-.antarctic-walker picture { position: relative; }
+.card picture { min-height: 0; }
 .cover {
   display: block;
   width: 100%;
@@ -157,11 +156,6 @@ button, .launch { display: grid; place-items: center; }
   aspect-ratio: 1.7;
   object-fit: cover;
   background: var(--track);
-}
-.antarctic-walker .cover {
-  position: absolute;
-  inset: 0;
-  object-position: center 32%;
 }
 .details {
   grid-row: 2;
@@ -179,6 +173,13 @@ h2 a {
   gap: 6px;
 }
 h2 a::after { content: ""; position: absolute; inset: 0; }
+.input-note {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
 .card:focus-within { outline: 3px solid var(--accent); outline-offset: 4px; }
 h2 a:focus-visible { outline: none; }
 .launch {
@@ -215,12 +216,10 @@ small { font-size: 13px; }
   grid-template-columns: clamp(150px, 15vw, 200px) 1fr;
   grid-template-rows: auto;
   align-items: center;
-  grid-row: auto;
   border-radius: 16px;
 }
 .list .cover, .list picture { grid-area: 1 / 1; }
 .list picture { align-self: stretch; }
-.list .antarctic-walker .cover { object-position: center 63%; }
 .list .details { grid-area: 1 / 2; padding-block: 14px; }
 .list h2 a { padding-right: 48px; }
 .list .launch { position: absolute; right: var(--inset); top: calc(50% - 18px); }
@@ -242,8 +241,6 @@ small { font-size: 13px; }
 @media (max-width: 970px) {
   body { width: 91%; }
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .antarctic-walker { grid-row: auto; grid-column: 1 / -1; }
-  :root:not(.list) .antarctic-walker picture { aspect-ratio: 1.86; }
   .details { padding-block: 13px 17px; }
 }
 @media (max-width: 670px) {
@@ -260,7 +257,8 @@ small { font-size: 13px; }
   .github { width: 36px; justify-content: center; }
   .theme { width: 36px; height: 36px; font-size: 19px; }
   .projects { grid-template-columns: 1fr; }
-  :root:not(.list) .antarctic-walker picture { aspect-ratio: 1.05; }
+  :root:not(.list) .antarctic-walker .cover { aspect-ratio: 1.05; object-position: center 32%; }
+  .list .antarctic-walker .cover { object-position: center 63%; }
   .list .prts-mvp .cover { object-fit: contain; background: #e8eef6; }
   .list .projects { margin-top: 0; }
   .list .card { grid-template-columns: 26% 1fr; }
