@@ -39,3 +39,29 @@ for (const button of buttons) {
     save('portfolio-view', button.dataset.view);
   });
 }
+
+async function countHomepageView() {
+  if (location.origin !== 'https://l1fesu.github.io' ||
+      !['/', '/index.html'].includes(location.pathname)) return;
+
+  try {
+    // Use the same Busuanzi page counter for both homepage URLs.
+    const response = await fetch('https://bsz.iirose.cn/api', {
+      method: 'POST',
+      headers: { 'x-bsz-referer': location.origin + '/' },
+      referrerPolicy: 'origin',
+      credentials: 'omit',
+      signal: AbortSignal.timeout(10000)
+    });
+    if (!response.ok) throw new Error('Counter request failed');
+    const { success, data } = await response.json();
+    if (!success || !Number.isSafeInteger(data?.page_pv) || data.page_pv < 0) {
+      throw new Error('Invalid page view count');
+    }
+    console.info('Homepage views:', data.page_pv);
+  } catch {
+    console.warn('Homepage view count unavailable.');
+  }
+}
+
+countHomepageView();
