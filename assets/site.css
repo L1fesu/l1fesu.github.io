@@ -132,7 +132,7 @@ button, .launch { display: grid; place-items: center; }
 
 .projects {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gap);
   margin-block: auto;
 }
@@ -233,13 +233,10 @@ small { font-size: 13px; }
   .card:hover .launch { background: #3264f5; color: white; }
 }
 @media (min-width: 971px) {
-  :root:not(.list) .projects { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  :root:not(.list) .card { grid-column: span 4; }
-  :root:not(.list) .card:nth-child(n+4) {
-    grid-column: span 3;
-    --inset: clamp(14px, 1.2vw, 19px);
-  }
-  :root:not(.list) .card:nth-child(n+4) h2 { font-size: clamp(18px, 1.5vw, 22px); }
+  :root:not(.list) .card { --inset: clamp(12px, 1.2vw, 19px); }
+  :root:not(.list) h2 { font-size: clamp(15px, 1.4vw, 20px); }
+  :root:not(.list) h2 a { gap: 4px; }
+  :root:not(.list) dl { font-size: clamp(12px, 1vw, 14px); column-gap: 10px; }
 }
 @media (max-width: 1100px) {
   body { width: 93%; }
@@ -247,18 +244,17 @@ small { font-size: 13px; }
   dl { column-gap: 10px; }
   dl div { gap: 5px; }
 }
-@media (min-width: 971px) and (max-width: 1199px) {
-  :root:not(.list) .card:nth-child(n+4) dl { font-size: 12px; column-gap: 10px; }
-  :root:not(.list) .card:nth-child(n+4) dt svg { display: none; }
+@media (min-width: 971px) and (max-width: 1279px) {
+  :root:not(.list) .launch { width: 28px; height: 28px; font-size: 16px; }
+  :root:not(.list) dt svg { display: none; }
+}
+@media (min-width: 971px) and (max-width: 1100px) {
+  :root:not(.list) .launch { width: 20px; height: 20px; font-size: 14px; }
 }
 @media (max-width: 970px) {
   body { width: 91%; }
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .details { padding-block: 13px 17px; }
-}
-@media (min-width: 671px) and (max-width: 970px) {
-  :root:not(.list) .tycoon-bujin-sword { grid-column: 1 / -1; }
-  :root:not(.list) .tycoon-bujin-sword .cover { aspect-ratio: 2.6; }
 }
 @media (max-width: 670px) {
   :root { --gap: 19px; --inset: 18px; }
@@ -281,7 +277,7 @@ small { font-size: 13px; }
   .list .card { grid-template-columns: 26% 1fr; }
   .list .details { padding: 14px 12px; }
   .list h2 { font-size: clamp(15px, 4.35vw, 19px); }
-  .list h2 a { padding: 0; }
+  .list h2 a { padding: 0; text-wrap: balance; }
   .list .launch { position: static; width: 24px; height: 24px; font-size: 15px; }
   .list dl { display: grid; padding: 0; margin-top: 6px; gap: 3px; font-size: 12px; }
   .list dl div { gap: 7px; }
